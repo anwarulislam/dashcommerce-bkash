@@ -13,7 +13,7 @@ npm install @anwarulislam/dashcommerce-bkash@0.1.0
 npx wrangler d1 execute DB --remote --file=node_modules/@anwarulislam/dashcommerce-bkash/schema.sql
 ```
 
-Use the correct D1 binding for the target environment. Register once at server startup. For the standard Worker entry the following example preserves scheduled events. Merge the route into any existing fetch handler. Allow the GET return path through your access controls and disable caching there.
+Use the correct D1 binding for the target environment. Register at server startup. The override option handles repeated Astro initialization. Reserve the provider ID bkash for this integration. For the standard Worker entry the following example preserves scheduled events. Merge the route into any existing fetch handler. Allow the GET return path through your access controls and disable caching there.
 
 ```ts
 import worker from "@emdash-cms/cloudflare/worker"
@@ -22,7 +22,7 @@ import { env } from "cloudflare:workers"
 import { registerPaymentProvider } from "@dashcommerce/core/payment-provider"
 import { createBkashProvider, handleCallback, type Config } from "@anwarulislam/dashcommerce-bkash"
 
-registerPaymentProvider(createBkashProvider(() => env as unknown as Config))
+registerPaymentProvider(createBkashProvider(() => env as unknown as Config), { override: true })
 
 export default {
   ...worker,
