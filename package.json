@@ -1,0 +1,35 @@
+{
+  "name": "@anwarulislam/dashcommerce-bkash",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Automatic bKash hosted payments for DashCommerce on EmDash and Cloudflare D1",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anwarulislam/dashcommerce-bkash.git"
+  },
+  "keywords": [
+    "bkash",
+    "dashcommerce",
+    "emdash",
+    "bangladesh",
+    "cloudflare"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./schema.sql": "./schema.sql"
+  },
+  "files": [
+    "src",
+    "schema.sql"
+  ],
+  "peerDependencies": {
+    "@dashcommerce/core": "^0.12.2"
+  },
+  "scripts": {
+    "test": "node --test test/*.mjs"
+  }
+}

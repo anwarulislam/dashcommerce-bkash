@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS dc_bkash (
+ payment TEXT PRIMARY KEY NOT NULL,
+ nonce TEXT UNIQUE NOT NULL,
+ invoice TEXT UNIQUE NOT NULL,
+ draft TEXT NOT NULL,
+ amount INTEGER NOT NULL CHECK(amount>0),
+ mode TEXT NOT NULL,
+ success TEXT NOT NULL,
+ cancel TEXT NOT NULL,
+ created INTEGER NOT NULL,
+ claimed INTEGER,
+ trx TEXT UNIQUE
+);

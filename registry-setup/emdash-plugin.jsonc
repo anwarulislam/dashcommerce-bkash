@@ -1,0 +1,49 @@
+{
+  "$schema": "./node_modules/@emdash-cms/plugin-cli/schemas/emdash-plugin.schema.json",
+  "slug": "dashcommerce-bkash",
+  "publisher": "did:plc:ue64zfmk4wfmp3q2kpo7kdit",
+  "name": "bKash Payments Setup for DashCommerce",
+  "description": "Set up automatic bKash hosted payments for a BDT shop with DashCommerce, EmDash and Cloudflare D1.",
+  "license": "MIT",
+  "keywords": [
+    "dashcommerce",
+    "bkash",
+    "payments",
+    "bangladesh",
+    "checkout"
+  ],
+  "author": {
+    "name": "anwarulislam"
+  },
+  "security": {
+    "url": "https://github.com/anwarulislam/dashcommerce-bkash/security"
+  },
+  "repo": "https://github.com/anwarulislam/dashcommerce-bkash",
+  "capabilities": [],
+  "allowedHosts": [],
+  "storage": {},
+  "admin": {
+    "pages": [
+      {
+        "path": "/setup",
+        "label": "bKash setup",
+        "icon": "credit-card"
+      }
+    ]
+  },
+  "release": {
+    "requires": {
+      "env:emdash": ">=1.8.0"
+    },
+    "artifacts": {
+      "icon": {
+        "file": "./icon.png"
+      },
+      "screenshots": [
+        {
+          "file": "./screenshots/setup.png"
+        }
+      ]
+    }
+  }
+}
